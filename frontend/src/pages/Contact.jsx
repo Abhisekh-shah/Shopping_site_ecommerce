@@ -20,13 +20,13 @@ function Contact() {
             <h2 className="font-semibold text-2xl text-gray-700 mb-2">Our Store</h2>
             <p className="text-gray-500 leading-relaxed">
               44300 Birgunj<br />
-              Shreeram Hall, Nepal
+              Birgunj, Nepal
             </p>
           </div>
 
           <div>
             <p className="text-gray-500">
-              Tel: (415) 555-0132<br />
+              Tel: 051-520000<br />
               Email: <a href="mailto:admin@forever.com" className="text-blue-600 hover:underline">admin@forever.com</a>
             </p>
           </div>

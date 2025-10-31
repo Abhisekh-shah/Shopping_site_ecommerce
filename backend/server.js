@@ -18,7 +18,7 @@ connectCloudinary()
 app.use(express.json())
 app.use(cors())
 
-//Api endpoints
+//Api endpoints //http://localhost:4000/api/user/admin
 app.use('/api/user',userRouter)
 app.use('/api/product',productRouter)
 app.use('/api/cart',cartRouter)

@@ -18,7 +18,7 @@ function LatestCollection() {
       <div className='text-center py-8 text-3xl'>
         <Title text1={"LATEST"} text2={"COLLECTIONS"}/>
         <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600'>
-        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Magni dolor modi exercitationem deleniti similique.
+        Discover our latest collection, thoughtfully curated to bring you the freshest styles and modern designs. Each piece is crafted with attention to detail, offering comfort, quality, and trend-forward aesthetics.
        </p>
       </div>
 

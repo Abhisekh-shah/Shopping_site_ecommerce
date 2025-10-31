@@ -1,10 +1,26 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState,useEffect, useRef } from "react";
 import { assets } from "../assets/assets";
 import { Link, NavLink } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 function Navbar() {
   const [visible,setVisible] =useState(false)
   const {setShowSearch, getCartCount, navigate ,token ,setToken ,setCartItems} = useContext(ShopContext)
+  const dropdownRef = useRef(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const logout = () =>{
     navigate('/login')
@@ -44,18 +60,46 @@ function Navbar() {
   {/* Profile & Cart Section */}
 
     {/* Profile */}
-    <div className="group relative">
-      <img onClick={()=> token ? null :navigate('/login')} className="w-5 cursor-pointer hover:scale-110 transition" src={assets.profile_icon} alt="" />
-    {
-      token &&   <div className="group-hover:block hidden absolute right-0 top-full mt-3 z-10">
-      <div className="flex flex-col gap-2 w-36 py-3 px-5 bg-slate-100 text-gray-500 rounded shadow-md">
-        <p className="cursor-pointer hover:text-black">My Profile</p>
-        <p onClick={()=> navigate('/orders')} className="cursor-pointer hover:text-black">Order</p>
-        <p onClick={logout} className="cursor-pointer hover:text-black">Logout</p>
-      </div>
-    </div>
-    }
-     
+    <div className="relative" ref={dropdownRef}>
+      <img
+        onClick={() => (token ? setOpen(!open) : navigate("/login"))}
+        className="w-5 cursor-pointer hover:scale-110 transition"
+        src={assets.profile_icon}
+        alt="Profile"
+      />
+
+      {token && open && (
+        <div className="absolute right-0 top-full mt-3 z-10">
+          <div className="flex flex-col gap-2 w-36 py-3 px-5 bg-slate-100 text-gray-500 rounded shadow-md">
+            <p
+              onClick={() => {
+                setOpen(false);
+              }}
+              className="cursor-pointer hover:text-black"
+            >
+              My Profile
+            </p>
+            <p
+              onClick={() => {
+                navigate("/orders");
+                setOpen(false);
+              }}
+              className="cursor-pointer hover:text-black"
+            >
+              Order
+            </p>
+            <p
+              onClick={() => {
+                logout();
+                setOpen(false);
+              }}
+              className="cursor-pointer hover:text-black"
+            >
+              Logout
+            </p>
+          </div>
+        </div>
+      )}
     </div>
  
     
