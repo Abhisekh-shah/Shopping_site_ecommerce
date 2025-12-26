@@ -9,14 +9,39 @@ function RelatedProducts({ category, subCategory }) {
 
   useEffect(() => {
     if (products.length > 0) {
-      let productsCopy = products.slice();
-
-      productsCopy = productsCopy.filter((item) => category === item.category);
-      productsCopy =productsCopy.filter((item)=> subCategory === item.subCategory);
-       setRelated(productsCopy.slice(0,5))
-
+      // Custom Linear Search Filter Algorithm
+      const linearFilter = (arr, key, value) => {
+        const result = [];
+        for (let i = 0; i < arr.length; i++) {
+          if (arr[i][key] === value) {
+            result.push(arr[i]);
+          }
+        }
+        return result;
+      };
+      
+      // Start with all products
+      let productsCopy = [...products]; // Using spread operator instead of slice()
+      
+      // Filter by category using linear search
+      productsCopy = linearFilter(productsCopy, 'category', category);
+      
+      // Filter by subcategory using linear search
+      productsCopy = linearFilter(productsCopy, 'subCategory', subCategory);
+      
+      // Take first 5 items
+      const getFirstN = (arr, n) => {
+        const result = [];
+        const limit = Math.min(n, arr.length);
+        for (let i = 0; i < limit; i++) {
+          result.push(arr[i]);
+        }
+        return result;
+      };
+      
+      setRelated(getFirstN(productsCopy, 5));
     }
-  }, [products]);
+  }, [products, category, subCategory]); // Added dependencies
   return (
   <div className="my-24">
     <div className="text-center text-3xl py-2">

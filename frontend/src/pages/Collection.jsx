@@ -44,23 +44,46 @@ function Collection() {
     setFilterProducts(productsCopy);
   };
 
-  const sortProduct = ()=>{
-    let fpCopy = filterProducts.slice();
-
+  const sortProduct = () => {
+    let fpCopy = [...filterProducts]; // Always create a copy first
+    
+    const quickSort = (arr, left = 0, right = arr.length - 1, ascending = true) => {
+      if (left < right) {
+        const pivotIndex = partition(arr, left, right, ascending);
+        quickSort(arr, left, pivotIndex - 1, ascending);
+        quickSort(arr, pivotIndex + 1, right, ascending);
+      }
+      return arr;
+    };
+    
+    const partition = (arr, left, right, ascending) => {
+      const pivot = arr[right].price;
+      let i = left - 1;
+      
+      for (let j = left; j < right; j++) {
+        if ((ascending && arr[j].price <= pivot) || 
+            (!ascending && arr[j].price >= pivot)) {
+          i++;
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+      
+      [arr[i + 1], arr[right]] = [arr[right], arr[i + 1]];
+      return i + 1;
+    };
+    
     switch (sortType) {
       case 'low-high':
-        setFilterProducts(fpCopy.sort((a,b)=>(a.price - b.price)))
+        setFilterProducts(quickSort(fpCopy, 0, fpCopy.length - 1, true));
         break;
       case 'high-low':
-       setFilterProducts(fpCopy.sort((a,b)=>(b.price-a.price)))
-       break;
-       
+        setFilterProducts(quickSort(fpCopy, 0, fpCopy.length - 1, false));
+        break;
       default:
         applyFilter();
         break;
     }
-
-  }
+  };
 
   useEffect(() => {
     applyFilter();

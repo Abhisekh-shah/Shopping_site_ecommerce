@@ -12,7 +12,7 @@ import Collection from './pages/Collection';
 import Login from './pages/Login'
 import Footer from './components/Footer';
 import SearchBar from './components/SearchBar';
-
+import ScrollToTop from "./components/ScrollToTop";
 import { ToastContainer, toast } from 'react-toastify';
 import Verify from './pages/Verify';
   
@@ -20,6 +20,7 @@ function App() {
   return (
     <div className='px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]'>
       <ToastContainer/>
+      <ScrollToTop />
       <Navbar/>
       <SearchBar/>
       <Routes>
